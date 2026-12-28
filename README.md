@@ -42,3 +42,7 @@ Tkinter ist bei der normalen Windows-Python-Installation üblicherweise enthalte
 4. Prozessmonitor und Laufzeitstatistiken
 5. Cover-/Metadaten-Ansicht und Bibliotheksfilter
 6. sichere, launcher-spezifische Hintergrundsteuerung
+
+## Lizenz
+
+Dieses Projekt steht unter der MIT-Lizenz. Siehe [LICENSE](LICENSE).
