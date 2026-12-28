@@ -1,4 +1,5 @@
 import json
+import os
 from pathlib import Path
 from launchers.base import LauncherAdapter
 
@@ -9,7 +10,6 @@ class EpicAdapter(LauncherAdapter):
         return Path(os.environ.get("PROGRAMDATA", r"C:\ProgramData")) / "Epic/EpicGamesLauncher/Data/Manifests"
 
     def detect(self):
-        import os
         self.root = Path(os.environ.get("PROGRAMDATA", r"C:\ProgramData")) / "Epic/EpicGamesLauncher/Data/Manifests"
         return self.root.exists()
 

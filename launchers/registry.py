@@ -1,4 +1,6 @@
 import os
+import shutil
+import subprocess
 from pathlib import Path
 
 KNOWN = {
@@ -25,4 +27,17 @@ def detect_launchers():
         found = next((str(p) for p in paths if p.exists()), None)
         if found:
             result.append({"name": name, "path": found, "detected": True})
+
+    powershell = shutil.which("powershell.exe") or shutil.which("powershell")
+    if powershell:
+        check = subprocess.run(
+            [powershell, "-NoProfile", "-NonInteractive", "-Command",
+             "(Get-AppxPackage -ErrorAction SilentlyContinue | "
+             "Where-Object Name -In @('Microsoft.GamingApp','Microsoft.XboxApp','Microsoft.XboxGamingOverlay','Microsoft.XboxIdentityProvider') | "
+             "Select-Object -First 1) -ne $null"],
+            capture_output=True,
+            text=True,
+        )
+        if check.returncode == 0 and check.stdout.strip().lower() == "true":
+            result.append({"name": "Xbox", "path": "Microsoft Store App", "detected": True})
     return result

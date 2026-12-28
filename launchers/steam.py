@@ -25,7 +25,7 @@ class SteamAdapter(LauncherAdapter):
         vdf = self.root / "steamapps/libraryfolders.vdf"
         if vdf.exists():
             text = vdf.read_text(encoding="utf-8", errors="ignore")
-            roots += [Path(p.replace("\\\\\\\\", "\\\\")) for p in re.findall(r'"path"\\s+"([^"]+)"', text)]
+            roots += [Path(p.replace("\\\\", "\\")) for p in re.findall(r'"path"\s+"([^"]+)"', text)]
         games = []
         for lib in roots:
             apps = lib / "steamapps"
@@ -33,8 +33,8 @@ class SteamAdapter(LauncherAdapter):
                 continue
             for manifest in apps.glob("appmanifest_*.acf"):
                 data = manifest.read_text(encoding="utf-8", errors="ignore")
-                appid = re.search(r'"appid"\\s+"(\\d+)"', data)
-                name = re.search(r'"name"\\s+"([^"]+)"', data)
+                appid = re.search(r'"appid"\s+"(\d+)"', data)
+                name = re.search(r'"name"\s+"([^"]+)"', data)
                 if appid and name:
                     games.append({
                         "name": name.group(1), "source": "steam",

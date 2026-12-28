@@ -17,6 +17,10 @@ class ProcessManager:
             os.startfile(uri)
             return
 
+        if game.get("source") == "xbox" and exe.startswith("shell:AppsFolder"):
+            os.startfile(exe)
+            return
+
         if not exe:
             raise ValueError("Für dieses Spiel ist keine ausführbare Datei hinterlegt.")
         if not Path(exe).exists():

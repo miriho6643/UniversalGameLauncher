@@ -5,6 +5,7 @@ from core.process_manager import ProcessManager
 from core.storage import load_json, save_json
 from launchers.steam import SteamAdapter
 from launchers.epic import EpicAdapter
+from launchers.xbox import XboxAdapter
 from launchers.registry import detect_launchers
 
 BG = "#17191f"
@@ -105,7 +106,7 @@ class UniversalLauncherApp:
         self.root.update_idletasks()
         self.launchers = detect_launchers()
         found = []
-        for adapter in (SteamAdapter(), EpicAdapter()):
+        for adapter in (SteamAdapter(), EpicAdapter(), XboxAdapter()):
             try:
                 found.extend(adapter.scan_games())
             except Exception as exc:
